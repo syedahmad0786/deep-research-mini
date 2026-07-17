@@ -1,0 +1,17 @@
+<svg width="1280" height="260" viewBox="0 0 1280 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="deep-research-mini">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#D97757"/><stop offset="100%" stop-color="#79c0ff"/>
+  </linearGradient></defs>
+  <rect width="1280" height="260" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <text x="80" y="112" font-family="'Cascadia Code',Consolas,monospace" font-size="46" font-weight="700" fill="#e6edf3">deep-research<tspan fill="url(#g)">-mini</tspan></text>
+  <text x="82" y="152" font-family="'Cascadia Code',Consolas,monospace" font-size="19" fill="#8b949e">Anthropic's multi-agent research architecture — lead, parallel subagents, memory</text>
+  <text x="82" y="200" font-family="'Cascadia Code',Consolas,monospace" font-size="15" fill="#79c0ff">plan angles&#160;&#160;&#8594;&#160;&#160;<tspan fill="#7ee787">3 subagents in parallel</tspan>&#160;&#160;&#8594;&#160;&#160;<tspan fill="#ffbd2e">external memory</tspan>&#160;&#160;&#8594;&#160;&#160;<tspan fill="#d2a8ff">cited report</tspan></text>
+  <g transform="translate(1100,130)" fill="none" stroke-width="2">
+    <circle cx="0" cy="-55" r="13" fill="#D97757" stroke="none"/>
+    <circle cx="-60" cy="10" r="10" fill="#79c0ff" stroke="none"/>
+    <circle cx="0" cy="10" r="10" fill="#79c0ff" stroke="none"/>
+    <circle cx="60" cy="10" r="10" fill="#79c0ff" stroke="none"/>
+    <rect x="-30" y="52" width="60" height="26" rx="6" stroke="#7ee787"/>
+    <path d="M-6 -46 L-52 2 M0 -42 L0 0 M6 -46 L52 2 M-55 20 L-12 55 M0 20 L0 52 M55 20 L12 55" stroke="#30363d"/>
+  </g>
+</svg>

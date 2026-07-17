@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+digest.md
+.vscode/
+.DS_Store
+research_memory.jsonl
+report.md
