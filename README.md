@@ -8,6 +8,9 @@
   <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT"/>
 </p>
 
+> ✅ **Verified end-to-end** on Windows with local Ollama (`llama3.1`) — outputs and artifacts below are from real runs.
+
+
 **deep-research-mini** reproduces the architecture Anthropic described in
 **[How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)**
 (June 2025) — the system behind Claude's Research feature — at a scale that
@@ -54,6 +57,8 @@ python cli.py "state of local-first LLM tooling in 2026"
 ▸ lead synthesized final report
 Report → report.md · memory → research_memory.jsonl
 ```
+
+Real, unedited report from a verified run: [`examples/sample_report.md`](./examples/sample_report.md)
 
 ## Faithful-to-the-post details
 
