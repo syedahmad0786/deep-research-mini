@@ -3,7 +3,9 @@
 A multi-agent research system that produces a claim-to-evidence graph, checks every material citation, and marks unsupported claims as unknown instead of filling the gap with confident prose.
 
 **Portfolio role:** Agentic AI & LLM Systems Specialist
-**Status:** LangGraph core and replay evaluation complete; Vercel preview pending verification
+**Status:** public demo verified on Vercel on 2026-08-03
+**Live demo:** https://evidencegraph-research.vercel.app
+**Verified runtime commit:** `758c2250b26c658911389076c6399b4ec673466a`
 **Safety:** synthetic replay by default, prompt-injection flags, claim-level provenance
 
 ## What this proves
