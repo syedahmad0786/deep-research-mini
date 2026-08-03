@@ -26,6 +26,15 @@ UA = "Mozilla/5.0 (compatible; DeepResearchMini/0.1; +https://github.com/syedahm
 
 
 def get_llm(temperature: float = 0.2):
+    if os.getenv("OPENROUTER_API_KEY"):
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(
+            api_key=os.environ["OPENROUTER_API_KEY"],
+            base_url="https://openrouter.ai/api/v1",
+            model=os.getenv("OPENROUTER_MODEL", "openrouter/free"),
+            temperature=temperature,
+        )
     if os.getenv("GROQ_API_KEY"):
         from langchain_groq import ChatGroq
 
@@ -50,6 +59,20 @@ def _json(raw: str) -> dict:
 
 # ------------------------------------------------------------------ web tools
 def search_web(query: str, k: int = 5) -> list[dict]:
+    if os.getenv("TAVILY_API_KEY"):
+        try:
+            response = httpx.post(
+                "https://api.tavily.com/search",
+                json={"api_key": os.environ["TAVILY_API_KEY"], "query": query, "max_results": k},
+                timeout=15,
+            )
+            response.raise_for_status()
+            return [
+                {"title": item.get("title", ""), "body": item.get("content", ""), "href": item.get("url", "")}
+                for item in response.json().get("results", [])
+            ]
+        except Exception:  # noqa: BLE001
+            return []
     from duckduckgo_search import DDGS
 
     try:

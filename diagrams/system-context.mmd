@@ -1,0 +1,10 @@
+flowchart LR
+  A[Research question] --> B[FastAPI research API]
+  B --> C[LangGraph coordinator]
+  C --> D[Parallel source agents]
+  D --> E[Claim evidence graph]
+  E --> F[Citation verifier]
+  F --> G[Uncertainty report]
+  H[Replay corpus] --> D
+  I[Tavily live research] -. approved mode .-> D
+  J[OpenRouter model] -. approved mode .-> C

@@ -1,88 +1,67 @@
-<p align="center"><img src="./assets/banner.svg" alt="deep-research-mini" width="1000"/></p>
+# EvidenceGraph Research Engine
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/architecture-Anthropic_multi--agent_research-D97757?logo=anthropic&logoColor=white" alt="Anthropic"/>
-  <img src="https://img.shields.io/badge/subagents-parallel,_own_contexts-7ee787" alt="Parallel"/>
-  <img src="https://img.shields.io/badge/Ollama-local_&_free-000000?logo=ollama&logoColor=white" alt="Ollama"/>
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT"/>
-</p>
+A multi-agent research system that produces a claim-to-evidence graph, checks every material citation, and marks unsupported claims as unknown instead of filling the gap with confident prose.
 
-> ✅ **Verified end-to-end** on Windows with local Ollama (`llama3.1`) — outputs and artifacts below are from real runs.
+**Portfolio role:** Agentic AI & LLM Systems Specialist
+**Status:** public demo verified on Vercel on 2026-08-03
+**Live demo:** https://evidencegraph-research.vercel.app
+**Verified runtime commit:** `758c2250b26c658911389076c6399b4ec673466a`
+**Safety:** synthetic replay by default, prompt-injection flags, claim-level provenance
 
+## What this proves
 
-**deep-research-mini** reproduces the architecture Anthropic described in
-**[How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)**
-(June 2025) — the system behind Claude's Research feature — at a scale that
-runs free on a laptop:
+- Real LangGraph parallel fan-out and fan-in with three source agents.
+- RAG-style retrieval records with source, locator, time, excerpt, and content hash.
+- Claim-level citation resolution and explicit uncertainty.
+- Prompt-injection detection inside retrieved content.
+- A deterministic replay path when Tavily or a free model is unavailable.
 
-1. a **lead agent** decomposes the query into independent research angles,
-2. **parallel subagents** search the web, choose what to read, and act as
-   *intelligent filters* — each with its own context window,
-3. findings go to **external memory** (a JSONL file, not anyone's context),
-4. the lead **synthesizes** a report where every finding carries its source URL.
+![System context](diagrams/system-context.svg)
 
-Anthropic's headline result was that a multi-agent system beat single-agent
-Claude by 90%+ on internal research evals — the win comes from parallel
-context windows, not from any single smarter model. That's exactly the part
-a local 8B setup can demonstrate.
+## Three-minute walkthrough
 
-```mermaid
-flowchart LR
-    Q[query] --> L[lead agent<br/>plan 2-3 angles]
-    L --> S1[subagent · angle 1<br/>search → read → filter]
-    L --> S2[subagent · angle 2]
-    L --> S3[subagent · angle 3]
-    S1 & S2 & S3 --> M[(external memory<br/>research_memory.jsonl)]
-    M --> Y[lead synthesizes<br/>cited report.md]
+1. Choose a golden research scenario.
+2. Watch three source agents run in parallel and feed the shared claim graph.
+3. Expand a claim to see the exact evidence identifiers that support it.
+4. Run the unsupported-claim scenario and confirm the output says `unknown`.
+5. Inspect `/docs` or run the Postman collection against the same contract.
 
-    style L stroke:#D97757,stroke-width:2px
-    style M stroke:#7ee787,stroke-width:2px
+## Verified evaluation
+
+| Check | Result |
+|---|---:|
+| Golden research scenarios | 3/3 pass |
+| Material claims with resolvable evidence | 100% |
+| Unsupported claims identified | 100% |
+| Prompt-injection fixture flagged | Pass |
+| External mutations | 0 |
+
+Full evidence: [evaluations/REPORT.md](evaluations/REPORT.md).
+
+## Run locally
+
+```powershell
+uv sync
+uv run uvicorn server:app --reload
+uv run python -m unittest discover -s tests -v
 ```
 
-## Quickstart
+Open `http://127.0.0.1:8000`, `/docs`, or `/openapi.json`.
 
-```bash
-pip install -r requirements.txt
-ollama pull llama3.1        # or set GROQ_API_KEY
+## API
 
-python cli.py "state of local-first LLM tooling in 2026"
-```
+- `GET /api/v1/health`
+- `GET /api/v1/capabilities`
+- `POST /api/v1/research`
+- `GET /api/v1/runs/{run_id}`
+- `GET /openapi.json`
 
-```text
-▸ lead planned 3 angles: runtimes | models | developer tooling
-▸ [runtimes] 5 search results
-▸ [runtimes] read https://ollama.com/blog/...
-▸ [models] findings written to memory (41s)
-▸ lead synthesized final report
-Report → report.md · memory → research_memory.jsonl
-```
+The generated OpenAPI document is the API source of truth. See [SYSTEM-GUIDE.md](SYSTEM-GUIDE.md) for agent responsibilities, data flow, choices, security, deployment, and limitations.
 
-Real, unedited report from a verified run: [`examples/sample_report.md`](./examples/sample_report.md)
+## Repository map
 
-## Faithful-to-the-post details
-
-- **Subagents filter, they don't dump** — each returns 3-6 findings with
-  mandatory source URLs, not raw page text
-- **Memory outlives context** — the lead never sees pages, only findings;
-  `research_memory.jsonl` is inspectable after every run
-- **Parallelism is real** — a `ThreadPoolExecutor`, not sequential calls in
-  a loop wearing a trench coat
-
-## Configuration
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `OLLAMA_MODEL` | `llama3.1` | All agents (default provider) |
-| `GROQ_API_KEY` | — | Switch to Groq free tier |
-
-## Honest scope note
-
-The production system adds heuristics this mini omits: effort-scaling rules,
-tool-choice guidance, citation verification passes, and evaluator-driven
-prompt iteration. The architecture — orchestrator, parallel filtered
-subagents, external memory — is the part that transfers, and it's all here.
-
----
-
-<p align="center">Built by <a href="https://github.com/syedahmad0786">Ahmad Bukhari</a> — AI &amp; Automation Architect · <i>agentic systems that run real businesses, not just demos</i></p>
+- `src/dresearch/evidence_graph.py`: graph, source agents, evidence, claims, and verification.
+- `src/dresearch/core.py`: optional live-provider adapters.
+- `server.py`: typed API and responsive research demo.
+- `tests/`: grounding, uncertainty, and injection checks.
+- `diagrams/`, `postman/`, `evaluations/`: architecture and reproducible proof.

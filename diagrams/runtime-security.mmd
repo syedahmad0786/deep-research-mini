@@ -1,0 +1,11 @@
+flowchart LR
+  A[Request] --> B[Rate and schema gate]
+  B --> C[Step and time budget]
+  C --> D[Source retrieval]
+  D --> E[Prompt injection scan]
+  E -->|safe| F[Claim extraction]
+  E -->|suspicious| G[Quarantine flag]
+  F --> H[Hash and locator]
+  G --> H
+  H --> I[Citation resolution test]
+  I --> J[Replayable result]
