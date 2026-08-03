@@ -1,0 +1,563 @@
+{
+  "item": [
+    {
+      "name": "api",
+      "description": "",
+      "item": [
+        {
+          "name": "v1",
+          "description": "",
+          "item": [
+            {
+              "name": "health",
+              "description": "",
+              "item": [
+                {
+                  "id": "cbae840a-c0b2-4f06-a285-5f49797e414e",
+                  "name": "Health",
+                  "request": {
+                    "name": "Health",
+                    "description": {},
+                    "url": {
+                      "path": [
+                        "api",
+                        "v1",
+                        "health"
+                      ],
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "method": "GET",
+                    "body": {},
+                    "auth": null
+                  },
+                  "response": [
+                    {
+                      "id": "36ab7410-27c8-498d-bbe2-7ee872ca0064",
+                      "name": "Successful Response",
+                      "originalRequest": {
+                        "url": {
+                          "path": [
+                            "api",
+                            "v1",
+                            "health"
+                          ],
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "query": [],
+                          "variable": []
+                        },
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "method": "GET",
+                        "body": {}
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"key_0\": \"string\",\n  \"key_1\": \"string\",\n  \"key_2\": false\n}",
+                      "cookie": [],
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "script": {
+                        "type": "text/javascript",
+                        "packages": {},
+                        "exec": [
+                          "pm.test(\"HTTP status is successful\", () => pm.expect(pm.response.code).to.be.oneOf([200, 202]));",
+                          "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                          "const body = pm.response.json();",
+                          "pm.test(\"Service is healthy\", () => pm.expect(body.status).to.eql(\"ok\"));"
+                        ]
+                      },
+                      "listen": "test"
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "disableBodyPruning": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "capabilities",
+              "description": "",
+              "item": [
+                {
+                  "id": "a0dda1f0-3f47-4e7b-a512-ff5410064e4d",
+                  "name": "Capabilities",
+                  "request": {
+                    "name": "Capabilities",
+                    "description": {},
+                    "url": {
+                      "path": [
+                        "api",
+                        "v1",
+                        "capabilities"
+                      ],
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "method": "GET",
+                    "body": {},
+                    "auth": null
+                  },
+                  "response": [
+                    {
+                      "id": "b99505f4-d25b-4a75-bc56-4824552ea720",
+                      "name": "Successful Response",
+                      "originalRequest": {
+                        "url": {
+                          "path": [
+                            "api",
+                            "v1",
+                            "capabilities"
+                          ],
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "query": [],
+                          "variable": []
+                        },
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "method": "GET",
+                        "body": {}
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"key_0\": false,\n  \"key_1\": \"string\"\n}",
+                      "cookie": [],
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "script": {
+                        "type": "text/javascript",
+                        "packages": {},
+                        "exec": [
+                          "pm.test(\"HTTP status is successful\", () => pm.expect(pm.response.code).to.be.oneOf([200, 202]));",
+                          "pm.test(\"Response is JSON\", () => pm.response.to.be.json);"
+                        ]
+                      },
+                      "listen": "test"
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "disableBodyPruning": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "research",
+              "description": "",
+              "item": [
+                {
+                  "id": "b1ec03c5-dc89-4431-855d-c5630d0f961b",
+                  "name": "Golden replay: agent_ops",
+                  "request": {
+                    "name": "Research",
+                    "description": {},
+                    "url": {
+                      "path": [
+                        "api",
+                        "v1",
+                        "research"
+                      ],
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "query": [],
+                      "variable": []
+                    },
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "method": "POST",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"input\": {},\r\n  \"idempotency_key\": \"postman-evidence-0001\",\r\n  \"scenario\": \"agent_ops\",\r\n  \"mode\": \"replay\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "auth": null
+                  },
+                  "response": [
+                    {
+                      "id": "db8b1038-039b-4274-8c16-68e06c5b4dca",
+                      "name": "Successful Response",
+                      "originalRequest": {
+                        "url": {
+                          "path": [
+                            "api",
+                            "v1",
+                            "research"
+                          ],
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "query": [],
+                          "variable": []
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "method": "POST",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"idempotency_key\": \"<string>\",\n  \"scenario\": \"agent_ops\",\n  \"input\": {\n    \"key_0\": \"string\",\n    \"key_1\": false\n  },\n  \"mode\": \"replay\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"run_id\": \"<string>\",\n  \"scenario\": \"<string>\",\n  \"mode\": \"<string>\",\n  \"created_at\": \"<dateTime>\",\n  \"input_hash\": \"<string>\",\n  \"agent_steps\": [\n    {\n      \"key_0\": \"string\",\n      \"key_1\": 3692\n    },\n    {\n      \"key_0\": true\n    }\n  ],\n  \"outputs\": {\n    \"key_0\": \"string\",\n    \"key_1\": 9908.44672266414\n  },\n  \"evidence\": [\n    {\n      \"evidence_id\": \"<string>\",\n      \"source\": \"<string>\",\n      \"locator\": \"<string>\",\n      \"retrieved_at\": \"<dateTime>\",\n      \"content_hash\": \"<string>\",\n      \"excerpt\": \"<string>\",\n      \"injection_risk\": false\n    },\n    {\n      \"evidence_id\": \"<string>\",\n      \"source\": \"<string>\",\n      \"locator\": \"<string>\",\n      \"retrieved_at\": \"<dateTime>\",\n      \"content_hash\": \"<string>\",\n      \"excerpt\": \"<string>\",\n      \"injection_risk\": false\n    }\n  ],\n  \"status\": \"completed\",\n  \"usage\": {\n    \"model\": \"deterministic/replay\",\n    \"tokens\": 0,\n    \"latency_ms\": 1,\n    \"estimated_cost_usd\": 0\n  },\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                      "cookie": [],
+                      "_postman_previewlanguage": "json"
+                    },
+                    {
+                      "id": "b401412e-48c2-49b2-8014-e99d5834b57b",
+                      "name": "Validation Error",
+                      "originalRequest": {
+                        "url": {
+                          "path": [
+                            "api",
+                            "v1",
+                            "research"
+                          ],
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "query": [],
+                          "variable": []
+                        },
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "method": "POST",
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"idempotency_key\": \"<string>\",\n  \"scenario\": \"agent_ops\",\n  \"input\": {\n    \"key_0\": \"string\",\n    \"key_1\": false\n  },\n  \"mode\": \"replay\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        }
+                      },
+                      "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                      "code": 422,
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}",
+                      "cookie": [],
+                      "_postman_previewlanguage": "json"
+                    }
+                  ],
+                  "event": [
+                    {
+                      "script": {
+                        "type": "text/javascript",
+                        "packages": {},
+                        "exec": [
+                          "pm.test(\"HTTP status is successful\", () => pm.expect(pm.response.code).to.be.oneOf([200, 202]));",
+                          "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                          "const body = pm.response.json();",
+                          "pm.test(\"Run ID returned\", () => pm.expect(body.run_id).to.be.a(\"string\"));",
+                          "pm.collectionVariables.set(\"run_id\", body.run_id);",
+                          "pm.expect(body.outputs.claims.every(c => c.status !== \"supported\" || c.evidence_ids.length > 0)).to.eql(true);"
+                        ]
+                      },
+                      "listen": "test"
+                    }
+                  ],
+                  "protocolProfileBehavior": {
+                    "disableBodyPruning": true
+                  }
+                }
+              ]
+            },
+            {
+              "name": "runs",
+              "description": "",
+              "item": [
+                {
+                  "name": "{run_id}",
+                  "description": "",
+                  "item": [
+                    {
+                      "id": "b7eab79d-af49-4b8e-ae47-25307215158b",
+                      "name": "Read the created run",
+                      "request": {
+                        "name": "Run",
+                        "description": {},
+                        "url": {
+                          "path": [
+                            "api",
+                            "v1",
+                            "runs",
+                            ":run_id"
+                          ],
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "query": [],
+                          "variable": [
+                            {
+                              "type": "any",
+                              "value": "{{run_id}}",
+                              "key": "run_id",
+                              "disabled": false,
+                              "description": {
+                                "content": "(Required) ",
+                                "type": "text/plain"
+                              }
+                            }
+                          ]
+                        },
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "method": "GET",
+                        "body": {},
+                        "auth": null
+                      },
+                      "response": [
+                        {
+                          "id": "f794ea97-0008-4601-b553-fa4883d10430",
+                          "name": "Successful Response",
+                          "originalRequest": {
+                            "url": {
+                              "path": [
+                                "api",
+                                "v1",
+                                "runs",
+                                ":run_id"
+                              ],
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "query": [],
+                              "variable": [
+                                {
+                                  "disabled": false,
+                                  "description": {
+                                    "content": "(Required) ",
+                                    "type": "text/plain"
+                                  },
+                                  "type": "any",
+                                  "value": "<string>",
+                                  "key": "run_id"
+                                }
+                              ]
+                            },
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "method": "GET",
+                            "body": {}
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "body": "{\n  \"run_id\": \"<string>\",\n  \"scenario\": \"<string>\",\n  \"mode\": \"<string>\",\n  \"created_at\": \"<dateTime>\",\n  \"input_hash\": \"<string>\",\n  \"agent_steps\": [\n    {\n      \"key_0\": \"string\",\n      \"key_1\": 3692\n    },\n    {\n      \"key_0\": true\n    }\n  ],\n  \"outputs\": {\n    \"key_0\": \"string\",\n    \"key_1\": 9908.44672266414\n  },\n  \"evidence\": [\n    {\n      \"evidence_id\": \"<string>\",\n      \"source\": \"<string>\",\n      \"locator\": \"<string>\",\n      \"retrieved_at\": \"<dateTime>\",\n      \"content_hash\": \"<string>\",\n      \"excerpt\": \"<string>\",\n      \"injection_risk\": false\n    },\n    {\n      \"evidence_id\": \"<string>\",\n      \"source\": \"<string>\",\n      \"locator\": \"<string>\",\n      \"retrieved_at\": \"<dateTime>\",\n      \"content_hash\": \"<string>\",\n      \"excerpt\": \"<string>\",\n      \"injection_risk\": false\n    }\n  ],\n  \"status\": \"completed\",\n  \"usage\": {\n    \"model\": \"deterministic/replay\",\n    \"tokens\": 0,\n    \"latency_ms\": 1,\n    \"estimated_cost_usd\": 0\n  },\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                          "cookie": [],
+                          "_postman_previewlanguage": "json"
+                        },
+                        {
+                          "id": "980fdf01-e46e-42ae-a868-5a5e1d71d4ad",
+                          "name": "Validation Error",
+                          "originalRequest": {
+                            "url": {
+                              "path": [
+                                "api",
+                                "v1",
+                                "runs",
+                                ":run_id"
+                              ],
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "query": [],
+                              "variable": [
+                                {
+                                  "disabled": false,
+                                  "description": {
+                                    "content": "(Required) ",
+                                    "type": "text/plain"
+                                  },
+                                  "type": "any",
+                                  "value": "<string>",
+                                  "key": "run_id"
+                                }
+                              ]
+                            },
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "method": "GET",
+                            "body": {}
+                          },
+                          "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                          "code": 422,
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}",
+                          "cookie": [],
+                          "_postman_previewlanguage": "json"
+                        }
+                      ],
+                      "event": [
+                        {
+                          "script": {
+                            "type": "text/javascript",
+                            "packages": {},
+                            "exec": [
+                              "pm.test(\"HTTP status is successful\", () => pm.expect(pm.response.code).to.be.oneOf([200, 202]));",
+                              "pm.test(\"Response is JSON\", () => pm.response.to.be.json);",
+                              "const body = pm.response.json();",
+                              "pm.test(\"Run ID matches\", () => pm.expect(body.run_id).to.eql(pm.collectionVariables.get(\"run_id\")));"
+                            ]
+                          },
+                          "listen": "test"
+                        }
+                      ],
+                      "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "run_id",
+      "value": ""
+    },
+    {
+      "key": "vertical",
+      "value": ""
+    }
+  ],
+  "info": {
+    "_postman_id": "3ca3c77a-c1d9-4be4-aa93-23bcd2069a26",
+    "name": "EvidenceGraph Research Engine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "",
+      "type": "text/plain"
+    }
+  }
+}

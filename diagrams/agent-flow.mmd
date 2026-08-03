@@ -1,0 +1,11 @@
+flowchart TD
+  A[Lead Researcher] --> B[Source Agent A]
+  A --> C[Source Agent B]
+  A --> D[Source Agent C]
+  B --> E[Claim Builder]
+  C --> E
+  D --> E
+  E --> F[Citation Verifier]
+  F -->|supported| G[Report Composer]
+  F -->|unsupported| H[Unknown marker]
+  H --> G
